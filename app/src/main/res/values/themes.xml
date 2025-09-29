@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Colores para el ejemplo de Theme.Cronometro -->
+    <color name="my_light_primary">#6750A4</color> <!-- Ejemplo de color primario -->
+    <color name="my_light_primary_variant">#4A3A7E</color>
+    <color name="my_light_primary_container">#EADDFF</color>
+    <color name="my_light_on_primary_container">#21005E</color>
+    <color name="my_light_secondary">#625B71</color>
+    <color name="my_light_secondary_container">#E8DEF8</color>
+    <color name="my_light_on_secondary_container">#1E192B</color>
+    <color name="my_light_tertiary">#7D5260</color>
+    <color name="my_light_tertiary_container">#FFD8E4</color>
+    <color name="my_light_on_tertiary_container">#370B1E</color>
+
+    <color name="red_100">#FCE8E6</color>
+    <color name="red_600">#D93025</color>
+    <color name="red_700">#C5221F</color>
+    <color name="grey_50">#F8F9FA</color>
+    <color name="grey_100">#F1F3F4</color>
+    <color name="grey_200">#E8EAED</color>
+    <color name="grey_500">#9AA0A6</color>
+    <color name="grey_700">#5F6368</color>
+    <color name="grey_900">#202124</color>
+
+</resources>

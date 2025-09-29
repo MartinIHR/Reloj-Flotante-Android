@@ -1,0 +1,70 @@
+# Created by .ignore support plugin (hsz.mobi)
+### Android template
+# Built application files
+*.apk
+*.aab
+*.ap_
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+
+# Gradle files
+.gradle/
+build/
+
+# Local configuration files (sdk path, etc)
+local.properties
+
+# Log Files
+*.log
+
+# Android Studio Navigation editor files
+.navigation/
+
+# Android Studio captures folder
+captures/
+
+# IntelliJ
+*.iml
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/gradle.xml
+.idea/assetWizardSettings.xml
+.idea/dictionaries/
+.idea/libraries/
+.idea/misc.xml
+# Commented out because an explicit rule for .idea/modules.xml is needed due to
+# https://youtrack.jetbrains.com/issue/IDEA-119863
+# .idea/modules.xml
+.idea/runConfigurations/
+.idea/vcs.xml
+.idea/inspectionProfiles/
+
+# Keystore files
+#*.jks  <-- Si quieres mantener tu keystore privado, descomenta esta línea.
+#*.keystore
+
+# External native build folder created in .cxx
+.cxx/
+
+# Google Services (e.g., for Firebase)
+# If you have a google-services.json file that you don't want to commit publicly
+# (e.g., it contains sensitive API keys for a public repo), you might ignore it.
+# However, if it's needed for others to build the project, consider how to share it securely
+# or use placeholder/build environment variables.
+# google-services.json
+
+# Secrets
+# secrets.properties
+# *.env
+
+# Heap dump file
+*.hprof
