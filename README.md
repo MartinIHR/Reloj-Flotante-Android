@@ -2,15 +2,6 @@
 
 Una sencilla aplicación de Android que implementa un cronómetro flotante que puede mostrarse sobre otras aplicaciones. Permite iniciar, pausar, reiniciar y cerrar el cronómetro desde la superposición.
 
-## Capturas de Pantalla (Opcional pero Recomendado)
-
-<!-- Si tienes capturas de pantalla, puedes añadirlas aquí.
-Puedes subirlas a la carpeta de tu proyecto (ej. en una subcarpeta llamada `screenshots`)
-y luego enlazarlas:
-![Cronómetro Flotante en acción](screenshots/screenshot1.png)
-![Notificación del cronómetro](screenshots/screenshot2.png)
--->
-
 ## Características Principales
 
 *   **Cronómetro Flotante:** Un cronómetro que se superpone a otras aplicaciones.
