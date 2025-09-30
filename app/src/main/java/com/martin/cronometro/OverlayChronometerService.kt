@@ -1,4 +1,4 @@
-package com.martin.cronometro // Asegúrate que el package sea el correcto para TU proyecto
+package com.martin.cronometro
 
 import android.annotation.SuppressLint
 import android.app.Notification
@@ -24,35 +24,27 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.compose.ui.semantics.text
 import androidx.core.app.NotificationCompat
-
-// Asegúrate de tener tu archivo R importado correctamente.
-// Si Android Studio no lo importa automáticamente, añádelo manualmente.
-// Ejemplo: import com.tu.paquete.R
-// Si estás en el mismo módulo que tu R (lo más común),
-// no necesitas una importación explícita para R si el package name aquí
-// es el mismo que en tu AndroidManifest.xml
 
 class OverlayChronometerService : Service() {
 
     private lateinit var windowManager: WindowManager
-    private var overlayView: View? = null // La vista inflada desde overlay_layout.xml
+    private var overlayView: View? = null
     private lateinit var chronometerTextView: TextView
     private lateinit var startPauseButton: Button
     private lateinit var resetButton: Button
     private lateinit var closeButton: ImageView
-    private lateinit var overlayRoot: LinearLayout // El layout raíz para el arrastre
+    private lateinit var overlayRoot: LinearLayout
 
-    // Variables del cronómetro
+
     private var handler = Handler(Looper.getMainLooper())
     private var startTime = 0L
     private var timeInMilliseconds = 0L
-    private var timeSwapBuff = 0L // Guarda el tiempo cuando se pausa
-    private var updatedTime = 0L // Tiempo total actualizado
+    private var timeSwapBuff = 0L
+    private var updatedTime = 0L
     private var isRunning = false
 
-    // Para arrastrar la vista
+
     private lateinit var params: WindowManager.LayoutParams
     private var initialX: Int = 0
     private var initialY: Int = 0
@@ -64,15 +56,14 @@ class OverlayChronometerService : Service() {
         const val ACTION_RESET = "com.martin.cronometro.ACTION_RESET"
         const val ACTION_STOP_SERVICE = "com.martin.cronometro.ACTION_STOP_SERVICE"
 
-        private const val NOTIFICATION_ID = 12345 // ID único para la notificación
+        private const val NOTIFICATION_ID = 12345
         private const val CHANNEL_ID = "OverlayChronometerChannel"
-        private const val TAG = "OverlayChronometerSrv" // Para logs
+        private const val TAG = "OverlayChronometerSrv"
     }
 
-    // Runnable para actualizar el cronómetro
     private val updateTimerThread: Runnable = object : Runnable {
         override fun run() {
-            if (isRunning) { // Solo actualiza si está corriendo
+            if (isRunning) {
                 timeInMilliseconds = SystemClock.uptimeMillis() - startTime
                 updatedTime = timeSwapBuff + timeInMilliseconds
 
@@ -85,13 +76,13 @@ class OverlayChronometerService : Service() {
                 chronometerTextView.text =
                     String.format("%02d:%02d:%02d", hrs, displayMins, displaySecs)
 
-                handler.postDelayed(this, 0) // Se re-postea para la siguiente actualización (0ms para max fluidez)
+                handler.postDelayed(this, 0)
             }
         }
     }
 
     override fun onBind(intent: Intent?): IBinder? {
-        return null // No usamos vinculación
+        return null
     }
 
     override fun onCreate() {
@@ -99,7 +90,7 @@ class OverlayChronometerService : Service() {
         Log.d(TAG, "Servicio onCreate")
 
         createNotificationChannel()
-        val notification = createNotification("Cronómetro listo") // Mensaje inicial
+        val notification = createNotification("Cronómetro listo")
         startForeground(NOTIFICATION_ID, notification)
 
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
@@ -107,14 +98,14 @@ class OverlayChronometerService : Service() {
         val inflater = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
         overlayView = inflater.inflate(R.layout.overlay_layout, null)
 
-        // Inicializar las vistas
+
         chronometerTextView = overlayView!!.findViewById(R.id.chronometer_textview)
         startPauseButton = overlayView!!.findViewById(R.id.start_pause_button)
         resetButton = overlayView!!.findViewById(R.id.reset_button)
         closeButton = overlayView!!.findViewById(R.id.close_button)
-        overlayRoot = overlayView!!.findViewById(R.id.overlay_root)
+        overlayRoot = overlayView!!.findViewById(R.id.overlay_content_root)
 
-        // Configurar los parámetros del Layout para la ventana de superposición
+
         val layoutFlag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
         } else {
@@ -138,7 +129,7 @@ class OverlayChronometerService : Service() {
             setupUIInteractions()
         } catch (e: Exception) {
             Log.e(TAG, "Error añadiendo vista a WindowManager", e)
-            stopSelf() // Detener el servicio si no se puede mostrar la vista
+            stopSelf()
         }
     }
 
@@ -146,7 +137,7 @@ class OverlayChronometerService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val name = "Servicio de Cronómetro Superpuesto"
             val descriptionText = "Muestra el estado del cronómetro superpuesto"
-            val importance = NotificationManager.IMPORTANCE_LOW // Para que no sea muy intrusiva
+            val importance = NotificationManager.IMPORTANCE_LOW
             val channel = NotificationChannel(CHANNEL_ID, name, importance).apply {
                 description = descriptionText
             }
@@ -165,7 +156,7 @@ class OverlayChronometerService : Service() {
         }
         val pendingIntent = PendingIntent.getActivity(this, 0, notificationIntent, pendingIntentFlags)
 
-        // Acción para Detener el Servicio desde la Notificación
+
         val stopServiceIntent = Intent(this, OverlayChronometerService::class.java).apply {
             action = ACTION_STOP_SERVICE
         }
@@ -175,11 +166,11 @@ class OverlayChronometerService : Service() {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle("Cronómetro Superpuesto")
             .setContentText(contentText)
-            .setSmallIcon(R.mipmap.ic_launcher) // Reemplaza con tu ícono
+            .setSmallIcon(R.mipmap.ic_launcher)
             .setContentIntent(pendingIntent)
-            .addAction(R.drawable.ic_close_white, "Detener", stopServicePendingIntent) // Necesitarás un ícono ic_close_white
+            .addAction(R.drawable.ic_close_white, "Detener", stopServicePendingIntent)
             .setPriority(NotificationCompat.PRIORITY_LOW)
-            .setOngoing(true) // Hace que la notificación no se pueda descartar fácilmente
+            .setOngoing(true)
             .build()
     }
 
@@ -189,8 +180,7 @@ class OverlayChronometerService : Service() {
         notificationManager.notify(NOTIFICATION_ID, notification)
     }
 
-
-    @SuppressLint("ClickableViewAccessibility") // Para el onTouchListener
+    @SuppressLint("ClickableViewAccessibility")
     private fun setupUIInteractions() {
         startPauseButton.setOnClickListener {
             handleStartPause()
@@ -201,10 +191,9 @@ class OverlayChronometerService : Service() {
         }
 
         closeButton.setOnClickListener {
-            stopSelf() // Detiene el servicio, lo que llamará a onDestroy
+            stopSelf()
         }
 
-        // Configurar el listener para arrastrar la ventana
         overlayRoot.setOnTouchListener(object : View.OnTouchListener {
             override fun onTouch(v: View?, event: MotionEvent): Boolean {
                 when (event.action) {
@@ -216,11 +205,10 @@ class OverlayChronometerService : Service() {
                         return true
                     }
                     MotionEvent.ACTION_MOVE -> {
-                        // Calcular la nueva posición
+
                         params.x = initialX + (event.rawX - initialTouchX).toInt()
                         params.y = initialY + (event.rawY - initialTouchY).toInt()
-                        // Actualizar la posición de la vista en la ventana
-                        if (overlayView != null) { // Asegurarse que la vista no es nula
+                        if (overlayView != null) {
                             windowManager.updateViewLayout(overlayView, params)
                         }
                         return true
@@ -233,15 +221,15 @@ class OverlayChronometerService : Service() {
 
     private fun handleStartPause() {
         if (!isRunning) {
-            startTime = SystemClock.uptimeMillis() // Inicia o reanuda desde el tiempo actual
-            handler.post(updateTimerThread) // Inicia el runnable
+            startTime = SystemClock.uptimeMillis()
+            handler.post(updateTimerThread)
             isRunning = true
             startPauseButton.text = "Pausa"
             updateNotification("Cronómetro corriendo: ${chronometerTextView.text}")
             Log.d(TAG, "Cronómetro INICIADO/REANUDADO")
         } else {
-            timeSwapBuff += timeInMilliseconds // Guarda el tiempo transcurrido hasta ahora
-            handler.removeCallbacks(updateTimerThread) // Detiene el runnable
+            timeSwapBuff += timeInMilliseconds
+            handler.removeCallbacks(updateTimerThread)
             isRunning = false
             startPauseButton.text = "Start"
             updateNotification("Cronómetro pausado: ${chronometerTextView.text}")
@@ -255,7 +243,7 @@ class OverlayChronometerService : Service() {
         timeSwapBuff = 0L
         updatedTime = 0L
         isRunning = false
-        handler.removeCallbacks(updateTimerThread) // Asegúrate de detener el hilo si estaba corriendo
+        handler.removeCallbacks(updateTimerThread)
         chronometerTextView.text = "00:00:00"
         startPauseButton.text = "Start"
         updateNotification("Cronómetro reiniciado.")
@@ -268,30 +256,25 @@ class OverlayChronometerService : Service() {
             ACTION_START_PAUSE -> handleStartPause()
             ACTION_RESET -> handleReset()
             ACTION_STOP_SERVICE -> {
-                stopSelf() // Detiene el servicio
-                return START_NOT_STICKY // No reiniciar el servicio automáticamente
+                stopSelf()
+                return START_NOT_STICKY
             }
         }
-        // START_STICKY: Si el servicio es terminado por el sistema, se recreará, pero el Intent original no se reenvía.
-        // Útil si tu servicio maneja su propio estado y puede reiniciarse sin un comando específico.
         return START_STICKY
     }
 
     override fun onDestroy() {
         super.onDestroy()
         Log.d(TAG, "Servicio onDestroy")
-        handler.removeCallbacks(updateTimerThread) // Detener el cronómetro
+        handler.removeCallbacks(updateTimerThread)
         if (overlayView != null) {
             try {
-                windowManager.removeView(overlayView) // Quitar la vista de la ventana
+                windowManager.removeView(overlayView)
             } catch (e: Exception) {
                 Log.e(TAG, "Error removiendo vista de WindowManager", e)
             }
             overlayView = null
         }
-        // No es necesario llamar a stopForeground si ya se llamó a stopSelf() o si el sistema lo está deteniendo.
-        // Pero si quieres ser explícito:
-        // stopForeground(STOP_FOREGROUND_REMOVE) // Para versiones recientes
-        // stopForeground(true) // Para versiones antiguas
+
     }
 }

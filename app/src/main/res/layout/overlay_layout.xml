@@ -1,29 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/overlay_root" android:layout_width="wrap_content"
-    android:layout_height="wrap_content" android:background="#80000000"
-    android:orientation="vertical" android:padding="12dp">
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlay_root"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="#40000000">
 
-    <TextView android:id="@+id/chronometer_textview" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:text="00:00:00"
-        android:textColor="@android:color/white" android:textSize="24sp"
-        android:fontFamily="monospace" android:layout_gravity="center_horizontal" />
 
-    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:layout_marginTop="8dp"
-        android:layout_gravity="center_horizontal">
+    <LinearLayout
+        android:id="@+id/overlay_content_root"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <Button android:id="@+id/start_pause_button" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:text="Start" android:textSize="12sp"
-            android:minWidth="70dp" />
+        <TextView
+            android:id="@+id/chronometer_textview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="00:00:00"
+            android:textColor="@android:color/white"
+            android:textSize="24sp"
+            android:layout_gravity="center_horizontal" />
 
-        <Button android:id="@+id/reset_button" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:text="Reset" android:textSize="12sp"
-            android:minWidth="70dp" android:layout_marginStart="8dp" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/start_pause_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="70dp"
+                android:text="Start"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/reset_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:minWidth="70dp"
+                android:text="Reset"
+                android:textSize="12sp" />
+        </LinearLayout>
     </LinearLayout>
 
-    <ImageView android:id="@+id/close_button" android:layout_width="24dp"
-        android:layout_height="24dp" android:src="@android:drawable/ic_menu_close_clear_cancel"
-        android:layout_gravity="top|end" android:layout_marginTop="-30dp"
-        android:layout_marginEnd="-5dp" android:contentDescription="Cerrar" />
-</LinearLayout>
+    <ImageView
+        android:id="@+id/close_button"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        android:contentDescription="Cerrar"
+        android:layout_gravity="top|end"
+        android:padding="4dp" />
+
+</FrameLayout>
